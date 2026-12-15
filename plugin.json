@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shatale",
   "version": "1.0.0",
-  "description": "Let Hermes buy for you through your Shatale account: it requests a purchase, waits for your approval in Shatale when you asked for one, and pays with a Shatale card that can pay for that purchase, up to the amount you approved.",
+  "description": "Let Hermes buy for you through your Shatale account: it requests a purchase, waits for your approval in Shatale when you asked for one, and pays with a Shatale card that can pay for that purchase, up to the amount you approved. Shatale holds and charges in euros. A shop priced in another currency is converted: you approve the amount in euros at the current rate, with a small margin for rate moves.",
   "author": {
     "name": "Shatale",
     "url": "https://shatale.com"

@@ -24,8 +24,10 @@ account:
 1. Open the Shatale web cabinet, [app.shatale.com](https://app.shatale.com), go to **Connected apps** and press
    **Connect Hermes**. This is only in the web cabinet; the Shatale phone app does not have it.
 2. Copy the line it shows. It starts with `shatale:` and holds the server address, `auth: oauth` and an `oauth:` block
-   with the client id and `redirect_port`. It carries no timeout. Optional: add `timeout: 900` under `shatale:`, so a
-   call that waits for your approval is not cut off at Hermes' default.
+   with the client id and `redirect_port`. It carries no timeout. Optional: add `timeout: 900` under `shatale:` (beside
+   `url:`) — the limit of one tool call, so a call that waits for your approval is not cut off at Hermes' default of
+   300 seconds. A `timeout:` inside the `oauth:` block is a different limit: how long `hermes mcp login` waits for you
+   to finish signing in (also 300 seconds by default).
 3. Paste it under `mcp_servers:` in Hermes' `config.yaml`, two spaces in, as the page says. A server you configure
    this way takes the place of the package's own entry and keeps the package's `trust: untrusted`.
 4. Sign in:
@@ -76,7 +78,7 @@ and refuses them in unattended runs (cron, the messaging gateway).
 - Hosted-only connector. Every tool call goes to `mcp.shatale.com`, which passes it to the Shatale API with your
   token.
 - **Real money.** With a live Shatale account, purchases spend real money from the card you chose, within your limits
-  and approvals. Shatale holds and charges in euros.
+  and approvals. Shatale holds and charges in euros. A shop priced in another currency is converted: you approve the amount in euros at the current rate, with a small margin for rate moves.
 - **Card data in Hermes.** `reveal_card` returns the full card number, expiry and CVV of the card that pays for the
   purchase. Hermes keeps tool calls and results in its session history (`state.db` in your Hermes home), so that card's
   details are stored there too.
@@ -88,6 +90,11 @@ and refuses them in unattended runs (cron, the messaging gateway).
   code, shell command or background process. No telemetry.
 - The tool set is served by the remote server at runtime and is not covered by the pinned commit.
 
+## Known limitations
+
+- If you ask Hermes to cancel a purchase that has already been paid, Shatale refuses, but Hermes may wrongly suggest checking your key. Check the purchase in the Shatale app instead and do not retry.
+- Rarely, a purchase can stay under review, and Hermes cannot start a new one until it is resolved. Write to support@shatale.com and we will sort it out.
+
 To disconnect Hermes, press **Disconnect** next to it in **Connected apps**. It loses access at once.
 
-Support: [shatale.com](https://shatale.com) · The hosted server's source: [Shatale-SASU/shatale-mcp-server](https://github.com/Shatale-SASU/shatale-mcp-server)
+Support: [support@shatale.com](mailto:support@shatale.com) · The hosted server's source: [Shatale-SASU/shatale-mcp-server](https://github.com/Shatale-SASU/shatale-mcp-server)
