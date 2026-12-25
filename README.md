@@ -11,9 +11,15 @@ This package is configuration only (`plugin.json` + `mcp.json`). It adds Shatale
 
 ## Install
 
+From the Hermes plugin catalog (Hermes 1.0 or newer):
+
 ```bash
-hermes plugins install Shatale-SASU/hermes-plugin-shatale --enable
+hermes plugins install shatale --enable
 ```
+
+This installs the version Nous reviewed and shows its disclosure. `hermes plugins update shatale` moves you to the next reviewed version.
+
+Installing straight from this repository (`hermes plugins install Shatale-SASU/hermes-plugin-shatale --enable`) gets the latest commit, which Nous has not reviewed. Use it only to try a change before it reaches the catalog.
 
 ## Sign in
 
